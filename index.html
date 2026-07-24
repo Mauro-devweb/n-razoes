@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauro — Desenvolvedor Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+ <title>Mauro Dev Web - Criação de Sites em Angola</title>
+
+  <meta name="description" content="Desenvolvimento de sites profissionais, lojas online e sistemas em Angola.">
+
+  <meta name="keywords" content="criação de sites, desenvolvimento web, HTML, Angola, Mauro Dev Web">
+
+  <meta name="author" content="Mauro Dev Web">
+    <!-- Open Graph -->
+<meta property="og:title" content="Mauro Dev Web">
+<meta property="og:description" content="Criação de Sites Profissionais, Lojas Online e Sistemas Web em Angola.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mauro.site.je/">
+<meta property="og:image" content="https://mauro.site.je/imagens/logo.png">
+<meta property="og:site_name" content="Mauro Dev Web">
+<meta property="og:locale" content="pt_AO">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://mauro.site.je/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mauro Dev Web">
+<meta name="twitter:description" content="Criação de Sites Profissionais, Lojas Online e Sistemas Web em Angola.">
+<meta name="twitter:image" content="https://mauro.site.je/imagens/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101826;
+    --paper:#F4F2EC;
+    --paper-2:#ECE8DE;
+    --amber:#D98E29;
+    --teal:#2F6E68;
+    --line:#D9D2C2;
+    --muted:#6B6455;
+    --white:#FFFFFF;
+    --radius:6px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-attachment:fixed;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--amber); color:var(--white);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(8px);
+    background:rgba(244,242,236,0.85);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+  .logo{font-family:var(--mono); font-weight:500; font-size:1rem; letter-spacing:0.5px;}
+  .logo span{color:var(--amber);}
+  .navlinks{display:flex; gap:32px; font-family:var(--mono); font-size:0.85rem;}
+  .navlinks a{position:relative; padding-bottom:4px; color:var(--muted); transition:color .2s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink);}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--amber); transition:width .25s ease;
+  }
+  .navlinks a:hover::after, .navlinks a:focus-visible::after{width:100%;}
+  .navtoggle{display:none; font-family:var(--mono); background:none; border:1px solid var(--ink); border-radius:var(--radius); padding:6px 10px; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 72px;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-family:var(--mono); font-size:0.8rem; color:var(--teal);
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px rgba(47,110,104,0.15);}
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05; letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  h1 .accent{color:var(--amber); font-style:italic; font-weight:500;}
+  .hero-desc{font-size:1.08rem; color:var(--muted); max-width:46ch; margin-bottom:32px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.85rem; padding:13px 22px;
+    border-radius:var(--radius); border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--paper);}
+  .btn-solid:hover{background:var(--amber); border-color:var(--amber); transform:translateY(-2px);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  /* terminal card */
+  .term{
+    background:var(--ink); color:#DCD8CC; border-radius:10px;
+    box-shadow:0 20px 50px -20px rgba(16,24,38,0.5);
+    overflow:hidden; font-family:var(--mono); font-size:0.85rem;
+  }
+  .term-bar{display:flex; gap:7px; padding:12px 16px; background:#0B111C; border-bottom:1px solid #1E2A3D;}
+  .term-bar span{width:11px; height:11px; border-radius:50%; background:#3A4658;}
+  .term-bar span:nth-child(1){background:#D98E29;}
+  .term-body{padding:22px 20px; min-height:190px;}
+  .term-body .l{color:#6B7A93;}
+  .term-body .k{color:#7FB8B0;}
+  .term-body .s{color:#D98E29;}
+  .caret{display:inline-block; width:8px; height:1.1em; background:#D98E29; vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:44px;}
+  .sec-num{font-family:var(--mono); color:var(--amber); font-size:0.85rem;}
+  .sec-title{font-family:var(--display); font-weight:600; font-size:1.9rem; letter-spacing:-0.01em;}
+  .sec-line{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:220px 1fr; gap:48px; align-items:start;}
+  .avatar{
+    width:220px; height:220px; border-radius:12px;
+    background:linear-gradient(155deg, var(--teal), var(--ink));
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .avatar span{
+    font-family:var(--display); font-size:4.5rem; font-weight:700; color:var(--paper);
+  }
+  .avatar::after{
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(244,242,236,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,242,236,0.06) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .about-text p{color:var(--muted); margin-bottom:16px; max-width:62ch;}
+  .about-text strong{color:var(--ink);}
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .tag{
+    font-family:var(--mono); font-size:0.78rem; padding:6px 12px;
+    border:1px solid var(--line); border-radius:20px; color:var(--ink); background:var(--paper-2);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .skill{background:var(--paper); padding:26px; transition:background .2s;}
+  .skill:hover{background:var(--paper-2);}
+  .skill h3{font-family:var(--display); font-size:1.05rem; margin-bottom:8px;}
+  .skill p{color:var(--muted); font-size:0.9rem;}
+  .skill .bar{height:4px; background:var(--line); border-radius:4px; margin-top:14px; overflow:hidden;}
+  .skill .bar i{display:block; height:100%; background:var(--amber); border-radius:4px;}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-list{display:flex; flex-direction:column;}
+  .proj{
+    display:grid; grid-template-columns:100px 1fr auto; gap:24px; align-items:center;
+    padding:26px 0; border-top:1px solid var(--line);
+    transition:padding-left .25s ease;
+  }
+  .proj:last-child{border-bottom:1px solid var(--line);}
+  .proj:hover{padding-left:10px; background:var(--paper-2);}
+  .proj-idx{font-family:var(--mono); color:var(--amber); font-size:0.85rem;}
+  .proj-title{font-family:var(--display); font-weight:600; font-size:1.25rem; margin-bottom:6px;}
+  .proj-desc{color:var(--muted); font-size:0.92rem; max-width:60ch;}
+  .proj-tags{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .proj-tags span{font-family:var(--mono); font-size:0.72rem; color:var(--teal);}
+  .proj-link{font-family:var(--mono); font-size:0.85rem; border:1px solid var(--ink); border-radius:var(--radius); padding:9px 16px; white-space:nowrap;}
+  .proj-link:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{border-left:1px solid var(--line); margin-left:8px;}
+  .tl-item{position:relative; padding:0 0 40px 32px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-6px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--paper); border:2px solid var(--amber);
+  }
+  .tl-date{font-family:var(--mono); font-size:0.78rem; color:var(--muted); margin-bottom:4px;}
+  .tl-role{font-family:var(--display); font-weight:600; font-size:1.1rem;}
+  .tl-org{color:var(--teal); font-size:0.92rem; margin-bottom:8px;}
+  .tl-desc{color:var(--muted); font-size:0.92rem; max-width:60ch;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--ink); color:var(--paper); border-radius:12px;
+    padding:56px; text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-box::before{
+    content:''; position:absolute; inset:0;
+    background-image:radial-gradient(circle at 20% 20%, rgba(217,142,41,0.18), transparent 45%);
+  }
+  .contact-box h2{font-family:var(--display); font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:14px; position:relative;}
+  .contact-box p{color:#B9B3A2; margin-bottom:30px; position:relative;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative;}
+  .contact-links a{font-family:var(--mono); font-size:0.9rem; padding:12px 22px; border:1px solid #3A4658; border-radius:var(--radius); transition:all .2s;}
+  .contact-links a:hover{background:var(--amber); border-color:var(--amber); color:var(--ink);}
+
+  footer{padding:36px 0; text-align:center; font-family:var(--mono); font-size:0.78rem; color:var(--muted);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .about-grid{grid-template-columns:1fr;}
+    .avatar{width:150px; height:150px;}
+    .avatar span{font-size:3rem;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .proj{grid-template-columns:1fr; gap:10px;}
+    .proj-link{justify-self:start;}
+  }
+  @media (max-width:640px){
+    .navlinks{display:none;}
+    .navtoggle{display:inline-block;}
+    .navlinks.open{
+      display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0;
+      background:var(--paper); padding:20px 28px; border-bottom:1px solid var(--line); gap:16px;
+    }
+    .skills-grid{grid-template-columns:1fr;}
+    .contact-box{padding:36px 22px;}
+    section{padding:64px 0;}
+    .hero{padding:64px 0 48px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">mauro<span>.dev</span></div>
+      <div class="navlinks" id="navlinks">
+        <a href="#sobre">sobre</a>
+        <a href="#skills">skills</a>
+        <a href="#projetos">projetos</a>
+        <a href="#experiencia">experiência</a>
+        <a href="#contato">contato</a>
+      </div>
+      <button class="navtoggle" id="navtoggle" aria-label="Abrir menu" aria-expanded="false">menu</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">disponível para novos projetos</div>
+        <h1>Mauro constrói<br>coisas <span class="accent">que funcionam.</span></h1>
+        <p class="hero-desc">Desenvolvedor web focado em transformar ideias em produtos rápidos, acessíveis e bem construídos — do primeiro commit ao deploy.</p>
+        <div class="cta-row">
+          <a href="#projetos" class="btn btn-solid">Ver projetos →</a>
+          <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <div class="term-body">
+          <div class="l">~/mauro $ whoami</div>
+          <div style="margin:6px 0 14px;">
+            <span class="k">nome</span>: <span class="s">"Mauro"</span><br>
+            <span class="k">papel</span>: <span class="s">"Desenvolvedor Web"</span><br>
+            <span class="k">stack</span>: [<span class="s">"JS"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>]<br>
+            <span class="k">status</span>: <span class="s">"buildando algo novo"</span>
+          </div>
+          <div class="l">~/mauro $ <span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Sobre</h2><div class="sec-line"></div></div>
+      <div class="about-grid">
+        <div class="avatar" aria-hidden="true"><span>M</span></div>
+        <div class="about-text">
+          <p>Sou <strong>Mauro</strong>, desenvolvedor web com foco em criar experiências digitais sólidas — interfaces cuidadas por fora e código organizado por dentro. Gosto de resolver problemas reais, não só escrever código bonito.</p>
+          <p>Trabalho do zero ao deploy: da estrutura de dados à última animação de hover. Curioso por natureza, sempre testando novas ferramentas e formas melhores de construir para a web.</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Performance web</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Skills</h2><div class="sec-line"></div></div>
+      <div class="skills-grid">
+        <div class="skill">
+          <h3>Frontend</h3>
+          <p>React, HTML/CSS avançado, design responsivo, acessibilidade.</p>
+          <div class="bar"><i style="width:92%"></i></div>
+        </div>
+        <div class="skill">
+          <h3>Backend</h3>
+          <p>Node.js, APIs REST, bancos de dados relacionais e não-relacionais.</p>
+          <div class="bar"><i style="width:80%"></i></div>
+        </div>
+        <div class="skill">
+          <h3>Ferramentas</h3>
+          <p>Git, CI/CD, testes automatizados, deploy em nuvem.</p>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+        <div class="skill">
+          <h3>Design</h3>
+          <p>Prototipação em Figma, sistemas de design, tipografia.</p>
+          <div class="bar"><i style="width:70%"></i></div>
+        </div>
+        <div class="skill">
+          <h3>Performance</h3>
+          <p>Otimização de carregamento, SEO técnico, boas práticas web.</p>
+          <div class="bar"><i style="width:78%"></i></div>
+        </div>
+        <div class="skill">
+          <h3>Colaboração</h3>
+          <p>Trabalho em equipe ágil, code review, comunicação com stakeholders.</p>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Projetos</h2><div class="sec-line"></div></div>
+      <div class="proj-list">
+        <div class="proj">
+          <div class="proj-idx">01</div>
+          <div>
+            <div class="proj-title">Nome do Projeto A</div>
+            <div class="proj-desc">Breve descrição do problema resolvido e do impacto gerado. Substitua por um case real.</div>
+            <div class="proj-tags"><span>#react</span><span>#node</span><span>#postgres</span></div>
+          </div>
+          <a href="#" class="proj-link">ver projeto →</a>
+        </div>
+        <div class="proj">
+          <div class="proj-idx">02</div>
+          <div>
+            <div class="proj-title">Nome do Projeto B</div>
+            <div class="proj-desc">Outro projeto de destaque — conte o desafio técnico e a solução escolhida.</div>
+            <div class="proj-tags"><span>#typescript</span><span>#api</span><span>#ux</span></div>
+          </div>
+          <a href="#" class="proj-link">ver projeto →</a>
+        </div>
+        <div class="proj">
+          <div class="proj-idx">03</div>
+          <div>
+            <div class="proj-title">Nome do Projeto C</div>
+            <div class="proj-desc">Projeto pessoal, freelance ou open source — mostre variedade e iniciativa.</div>
+            <div class="proj-tags"><span>#opensource</span><span>#css</span></div>
+          </div>
+          <a href="#" class="proj-link">ver projeto →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experiência</h2><div class="sec-line"></div></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2024 — atual</div>
+          <div class="tl-role">Desenvolvedor Web</div>
+          <div class="tl-org">Nome da empresa</div>
+          <div class="tl-desc">Descreva suas principais entregas, tecnologias usadas e resultados alcançados nessa posição.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2022 — 2024</div>
+          <div class="tl-role">Desenvolvedor Front-end</div>
+          <div class="tl-org">Nome da empresa anterior</div>
+          <div class="tl-desc">Contexto do projeto, responsabilidades e principais aprendizados do período.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2021 — 2022</div>
+          <div class="tl-role">Formação / primeiros passos</div>
+          <div class="tl-org">Curso, bootcamp ou faculdade</div>
+          <div class="tl-desc">Base de formação e primeiros projetos que deram início à carreira.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Vamos construir algo juntos?</h2>
+        <p>Aberto a projetos freelance, vagas fixas e boas conversas sobre tecnologia.</p>
+        <div class="contact-links">
+          <a href="mailto:mauro@email.com">email</a>
+          <a href="#">linkedin</a>
+          <a href="#">github</a>
+          <a href="#">whatsapp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Mauro — feito com código e café.</div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
